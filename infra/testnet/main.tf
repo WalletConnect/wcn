@@ -87,15 +87,10 @@ locals {
   }
 
   node_config = {
-    image     = "ghcr.io/walletconnect/wcn-node:251113.0"
+    image     = "ghcr.io/walletconnect/wcn-node:261110.0"
     cpu_cores = 1
     memory    = 2
   }
-
-  # Canary: one node per operator runs the latest version.
-  node_config_latest = merge(local.node_config, {
-    image = "ghcr.io/walletconnect/wcn-node:261110.0"
-  })
 
   prometheus_config = {
     image     = "docker.io/prom/prometheus:v3.7.3"
@@ -124,7 +119,7 @@ locals {
       vpc_cidr_octet = 105 # 10.105.0.0/16
       db             = local.db_config
       nodes = [
-        local.node_config_latest,
+        local.node_config,
         local.node_config,
       ]
       prometheus   = local.prometheus_config
@@ -136,7 +131,7 @@ locals {
       vpc_cidr_octet = 0 # 10.0.0.0/16
       db             = local.db_config
       nodes = [
-        local.node_config_latest,
+        local.node_config,
         local.node_config,
       ]
     }
@@ -145,7 +140,7 @@ locals {
       vpc_cidr_octet = 0 # 10.0.0.0/16
       db             = local.db_config
       nodes = [
-        local.node_config_latest,
+        local.node_config,
         local.node_config,
       ]
     }
@@ -154,7 +149,7 @@ locals {
       vpc_cidr_octet = 0 # 10.0.0.0/16
       db             = local.db_config
       nodes = [
-        local.node_config_latest,
+        local.node_config,
         local.node_config,
       ]
     }
@@ -163,7 +158,7 @@ locals {
       vpc_cidr_octet = 0 # 10.0.0.0/16
       db             = local.db_config
       nodes = [
-        local.node_config_latest,
+        local.node_config,
         local.node_config,
       ]
       create_ec2_instance_connect_endpoint = false
