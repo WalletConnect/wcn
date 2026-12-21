@@ -1,2 +1,0 @@
-# Link check helpers
-pytest==8.3.4
